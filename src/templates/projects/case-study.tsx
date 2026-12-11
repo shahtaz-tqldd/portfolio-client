@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
@@ -120,8 +121,12 @@ function HeroBanner({ p }: { p: Project }) {
       <div className="container-x">
         <Reveal y={10} duration={0.5}>
           <p className="kicker flex flex-wrap items-center gap-3">
-            <span className="h-px w-6 bg-accent/60" aria-hidden />
-            <span className="text-xs text-muted/70 uppercase">{p.eyebrow}</span>
+            <span
+              className="size-1.5 shrink-0 rounded-full"
+              style={{ background: p.accent }}
+              aria-hidden
+            />
+            <span className="font-medium text-muted/70">{p.eyebrow}</span>
           </p>
         </Reveal>
 
@@ -131,18 +136,10 @@ function HeroBanner({ p }: { p: Project }) {
 
         <Reveal
           delay={0.25}
-          className="mt-6 max-w-2xl text-lg leading-relaxed text-muted"
+          className="mt-6 max-w-3xl text-lg leading-relaxed text-muted"
         >
           {p.summary}
         </Reveal>
-
-        <RevealGroup
-          className="mt-10 flex flex-wrap gap-x-10 gap-y-4"
-          stagger={0.08}
-        >
-          <Meta label="Role" value={p.role} />
-          {p.timeline ? <Meta label="Timeline" value={p.timeline} /> : null}
-        </RevealGroup>
 
         {p.links.length > 0 ? (
           <Reveal delay={0.3} className="mt-10 flex flex-wrap gap-3">
@@ -163,21 +160,23 @@ function HeroBanner({ p }: { p: Project }) {
             })}
           </Reveal>
         ) : null}
+
+        {p.mockup ? (
+          <Reveal delay={0.35} y={24} className="mt-14 sm:mt-16">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-4xl border border-line bg-bg2 shadow-[0_40px_100px_-50px_var(--glow)] sm:aspect-[16/10]">
+              <Image
+                src={p.mockup}
+                alt={`${p.title} product mockup`}
+                fill
+                priority
+                sizes="(min-width: 1280px) 1200px, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </Reveal>
+        ) : null}
       </div>
     </header>
-  );
-}
-
-function Meta({ label, value }: { label: string; value: string }) {
-  return (
-    <RevealItem>
-      <div>
-        <p className="font-mono text-[10px] tracking-[0.24em] text-muted uppercase">
-          {label}
-        </p>
-        <p className="mt-1.5 font-mono text-[13px] text-fg">{value}</p>
-      </div>
-    </RevealItem>
   );
 }
 
@@ -202,9 +201,6 @@ function OverviewSection({ p, index }: { p: Project; index: string }) {
           />
           {o?.problem.length ? (
             <div>
-              <h3 className="font-mono text-[11px] tracking-[0.22em] text-muted uppercase">
-                The problem
-              </h3>
               <div className="mt-4 space-y-5 text-base leading-relaxed text-muted">
                 {o.problem.map((para, i) => (
                   <Reveal key={i} delay={i * 0.08}>
@@ -214,10 +210,8 @@ function OverviewSection({ p, index }: { p: Project; index: string }) {
               </div>
               {o.audience ? (
                 <Reveal delay={0.15} className="mt-6">
-                  <div className="rounded-2xl border border-accent/30 bg-accent/[0.05] p-5">
-                    <p className="font-mono text-[10px] tracking-[0.22em] text-accent uppercase">
-                      Who it&apos;s for
-                    </p>
+                  <div className="rounded-2xl  bg-accent/[0.1] p-5">
+                    <p className="text-xs text-accent">Who it&apos;s for</p>
                     <p className="mt-2.5 text-sm leading-relaxed text-muted">
                       {o.audience}
                     </p>
@@ -230,17 +224,17 @@ function OverviewSection({ p, index }: { p: Project; index: string }) {
 
         {features.length > 0 ? (
           <div>
-            <h3 className="font-mono text-[11px] tracking-[0.22em] text-muted uppercase">
+            <h3 className="font-mono text-xs tracking-[0.15em] text-muted uppercase">
               Features
             </h3>
             <ul className="mt-1 divide-y divide-line">
               {features.map((f, i) => (
                 <Reveal as="li" key={f.title} delay={i * 0.05} y={14}>
                   <div className="py-4">
-                    <p className="font-display text-[15px] font-semibold text-fg">
+                    <p className="font-display text-lg font-semibold text-fg">
                       {f.title}
                     </p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                    <p className="mt-1.5 text-base leading-relaxed text-muted">
                       {f.body}
                     </p>
                   </div>
@@ -258,7 +252,6 @@ function OverviewSection({ p, index }: { p: Project; index: string }) {
 
 function ArchitectureSection({ p, index }: { p: Project; index: string }) {
   const hasDiagram = Boolean(p.architecture?.length);
-  const multiView = (p.architecture?.length ?? 0) > 1;
   return (
     <section
       id="architecture"
@@ -267,19 +260,8 @@ function ArchitectureSection({ p, index }: { p: Project; index: string }) {
     >
       <SectionHeading
         index={index}
-        kicker={hasDiagram ? "Architecture" : "How it works"}
-        title={
-          hasDiagram
-            ? multiView
-              ? "Architecture, view by view"
-              : "How the system fits together"
-            : "How it works"
-        }
-        lead={
-          hasDiagram && multiView
-            ? "Switch tabs for a different cut of the same system. Hover a component for a summary, click it for details, expand for the full page."
-            : undefined
-        }
+        kicker="Architecture"
+        title="How the system works"
         headingId="h-architecture"
       />
 
@@ -295,7 +277,7 @@ function ArchitectureSection({ p, index }: { p: Project; index: string }) {
       {p.howItWorks.length > 0 ? (
         <div className={hasDiagram ? "mt-14" : "mt-8"}>
           {hasDiagram ? (
-            <h3 className="font-mono text-[11px] tracking-[0.22em] text-muted uppercase">
+            <h3 className="font-mono text-xs tracking-[0.16em] text-muted uppercase">
               Key concepts
             </h3>
           ) : null}
@@ -310,14 +292,14 @@ function ArchitectureSection({ p, index }: { p: Project; index: string }) {
               >
                 <div className="py-5">
                   <p className="flex items-baseline gap-3">
-                    <span className="shrink-0 font-mono text-xs text-accent">
+                    <span className="shrink-0 font-mono text-sm text-accent">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="font-display text-[15px] font-semibold text-fg">
+                    <span className="font-display text-lg font-semibold text-fg">
                       {pt.title}
                     </span>
                   </p>
-                  <p className="mt-1.5 pl-7 text-sm leading-relaxed text-muted">
+                  <p className="mt-1.5 pl-7 text-base leading-relaxed text-muted/90">
                     {pt.body}
                   </p>
                 </div>
@@ -352,14 +334,16 @@ function TechStackSection({
   return (
     <section id="tech-stack" aria-labelledby="h-tech" className="scroll-mt-28">
       <Reveal>
-        <div className="grid gap-5 py-7 sm:grid-cols-[16rem_1fr] sm:gap-10">
+        <div className="grid gap-5 py-7 sm:grid-cols-[20rem_1fr] sm:gap-10">
           <div>
             <h2 id="h-tech" className="flex items-baseline gap-3">
               <span className="font-display text-xl font-semibold tracking-tight text-fg sm:text-2xl">
                 Tech stack
               </span>
             </h2>
-            <p className="text-muted text-xs mt-1">The Key componets that made it possible</p>
+            <p className="text-muted text-sm mt-2">
+              The Key componets of the applications
+            </p>
           </div>
           <ul className="flex flex-wrap content-start gap-2">
             {tools.map((t) => (

@@ -5,20 +5,37 @@ import type { StaticImageData } from "next/image";
 import { hashCode, mulberry32 } from "@/lib/utils";
 
 /**
- * Deterministic decorative preview: a themed mini node-graph with the project's
- * logo (or its initials when there's no logo) in the middle.
+ * Card preview. Shows the project's mockup when it has one; otherwise a
+ * deterministic themed node-graph with the logo (or initials) in the middle.
+ * Both share the same 16:10 frame so cards in a grid line up.
  */
 export function ProjectPreview({
   seed,
   accent,
   label,
   logo,
+  mockup,
 }: {
   seed: string;
   accent: string;
   label: string;
   logo?: StaticImageData;
+  mockup?: string | StaticImageData;
 }) {
+  if (mockup) {
+    return (
+      <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-line bg-bg2 shadow-[var(--shadow-card)]">
+        <Image
+          src={mockup}
+          alt={`${label} product mockup`}
+          fill
+          sizes="(min-width: 768px) 50vw, 100vw"
+          className="object-cover"
+        />
+      </div>
+    );
+  }
+
   const rand = mulberry32(hashCode(seed));
   const w = 560;
   const h = 340;
@@ -38,8 +55,14 @@ export function ProjectPreview({
   }
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-line bg-bg2 shadow-[var(--shadow-card)]">
-      <svg viewBox={`0 0 ${w} ${h}`} className="block w-full opacity-60" role="img" aria-label={`${label} system preview`}>
+    <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-line bg-bg2 shadow-[var(--shadow-card)]">
+      <svg
+        viewBox={`0 0 ${w} ${h}`}
+        preserveAspectRatio="xMidYMid slice"
+        className="block size-full opacity-60"
+        role="img"
+        aria-label={`${label} system preview`}
+      >
         <defs>
           <radialGradient id={`pg-${seed}`} cx="30%" cy="20%" r="90%">
             <stop offset="0%" stopColor={accent} stopOpacity="0.14" />

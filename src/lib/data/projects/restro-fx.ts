@@ -12,6 +12,7 @@ const restroFx: Project = {
   summary:
     "A broker management platform for forex traders: connect a TradeLocker account and get trading data pulled in automatically, with analytics on top.",
   role: "Full-stack engineer",
+  mockup: "https://assets.shahtaz.dev/portfolio/restro.jpeg",
   accent: "#bd0000",
   logo: restroLogo,
   techChips: [],

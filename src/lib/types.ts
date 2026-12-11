@@ -147,11 +147,18 @@ export interface Project {
   tier: "featured" | "compact";
   eyebrow: string;
   title: string;
+  identity?: string;
   summary: string;
   role: string;
   /** Omit when unknown; the row is hidden. */
   timeline?: string;
   logo?: StaticImageData;
+  /**
+   * Product mockup shown on the card and the case-study hero. Remote URLs must
+   * be allowed in next.config `images.remotePatterns`. Without one, the card
+   * falls back to the generated preview with the logo.
+   */
+  mockup?: string | StaticImageData;
   accent: string;
   /** Shown on the OG image. */
   techChips: string[];

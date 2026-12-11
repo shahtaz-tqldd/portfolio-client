@@ -7,12 +7,14 @@ const vegabot: Project = {
   slug: "vegabot",
   order: 1,
   tier: "featured",
-  eyebrow: "AI Chatbot Assistant for Business & Ecommerce",
+  eyebrow: "AI Chatbot Assistant for Ecommerce",
   title: "Vegabot",
+  identity:"AI chatbot assistant for online store for products recommendation, taking orders and answering store's FAQs.",
   summary:
     "AI chatbot assistant that a business trains on its own knowledge, products and services. It answers by text or real-time voice conversation, recommends products and services, adds items to the cart, takes orders.",
   role: "Backend & AI systems engineer",
   accent: "#598d37",
+  mockup: "https://assets.shahtaz.dev/portfolio/vegabot-mockup.png",
   logo: vegabotLogo,
   techChips: [
     "Python",
@@ -705,7 +707,11 @@ const vegabot: Project = {
     },
   ],
   links: [
-    { label: "Live demo", href: "https://vegabot.shahtaz.dev/login?email=shahtaz67@gmail.com&password=test@1A23", kind: "live" },
+    {
+      label: "Live demo",
+      href: "https://vegabot.shahtaz.dev/login?email=shahtaz67@gmail.com&password=test@1A23",
+      kind: "live",
+    },
     {
       label: "Backend source",
       href: "https://github.com/shahtaz-tqldd/vegabot-server",

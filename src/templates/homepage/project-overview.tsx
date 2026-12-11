@@ -101,6 +101,7 @@ export function ProjectCard({
               accent={p.accent}
               label={p.title}
               logo={p.logo}
+              mockup={p.mockup}
             />
           </div>
         </div>
@@ -117,7 +118,7 @@ export function ProjectCard({
               style={{ background: p.accent }}
               aria-hidden
             />
-            <p className="font-mono text-[11px] text-muted">{p.eyebrow}</p>
+            <p className="text-xs font-mono text-muted">{p.eyebrow}</p>
           </div>
 
           <h3
@@ -129,14 +130,9 @@ export function ProjectCard({
             {p.title}
           </h3>
 
-          <p
-            className={cn(
-              "mt-3 flex-1 leading-relaxed text-muted",
-              wide ? "text-base lg:flex-none" : "text-sm",
-            )}
-          >
-            {p.summary}
-          </p>
+          <article className={cn("mt-3 flex-1 text-muted text-base")}>
+            {p.identity || p.summary}
+          </article>
 
           <div className="mt-6 flex items-center justify-between gap-4 border-t border-line pt-4">
             <span className="font-mono text-xs text-muted">{p.role}</span>

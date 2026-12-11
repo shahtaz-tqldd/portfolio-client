@@ -142,7 +142,7 @@ export function Contact() {
                 onClick={openAssistant}
                 className="group card mt-8 flex w-full cursor-pointer items-center gap-4 p-4 text-left transition-all duration-500 hover:-translate-y-0.5 hover:border-accent/50 sm:p-5"
               >
-                <span className="relative grid size-11 shrink-0 place-items-center rounded-xl border border-accent/40 bg-accent/10 text-accent">
+                <span className="relative grid size-11 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
                   <Sparkles className="size-5" aria-hidden />
                   <span className="absolute -top-1 -right-1 flex size-2.5">
                     <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />

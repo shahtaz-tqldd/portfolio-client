@@ -31,3 +31,5 @@ Thumbs.db
 .idea/
 .vscode/
 package-lock.json
+
+AGENTS.md

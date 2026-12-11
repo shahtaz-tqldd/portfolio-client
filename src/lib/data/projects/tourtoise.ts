@@ -7,58 +7,66 @@ const tourtoise: Project = {
   slug: "tourtoise",
   order: 2,
   tier: "featured",
-  eyebrow: "AI-powered travel planning platform",
-  title: "Tourtoise",
+  eyebrow: "AI-powered travel platform",
+  title: "tourtoise",
+  identity:
+    "An AI-powered travel platform for planning and managing trips, with personalized on-trip guidance.",
   summary:
-    "A multi-agent travel platform that turns a traveler's preferences into grounded, budget-checked, day-by-day itineraries, then guides them through each day of the trip based on where they are.",
-  role: "Backend & agent systems engineer",
+    "tourtoise learns each traveler's interests, travel style, likes and dislikes, and uses them to build a personalized day-by-day trip plan. During the trip, it gives on-trip guidance that helps travelers discover and enjoy each place in the way that suits them best.",
+
+  role: "Full stack developer",
   timeline: "2024",
   logo: tourtoiseLogo,
-
+  mockup: "https://cdn.tourtoise.app/assets/tourtoise-mockup.png",
   accent: "#85fdbb",
   techChips: [
     "Python",
     "Django",
+    "Django REST Framework",
     "Google ADK",
     "Gemini",
     "PostgreSQL",
     "pgvector",
     "Celery",
     "WebSocket",
-    "React",
+    "React.js",
+    "Docker",
+    "nginx",
+    "Github Actions",
   ],
   overview: {
     problem: [
-      "Planning a trip is mostly research. Travelers move between blogs, maps, review sites and spreadsheets to work out what is open, how far apart places are and what everything will cost. Generic LLM chat looks like a shortcut, but it plans from memory: its itineraries include closed attractions and made-up travel times, it doesn't enforce the budget, and it stops helping once the plan is written.",
-      "Tourtoise treats this as a systems problem rather than a prompting problem. Destination facts live in PostgreSQL. Retrieval applies hard SQL filters first and then ranks the remaining places with pgvector. Planning is split across narrow agents (preference, planner, budget and guide) that pass one typed trip state between them. Rules like the budget cap are enforced in code. The result is a day-by-day itinerary based on real destination data that stays within the traveler's budget, followed by guidance during the trip.",
+      "Planning a trip usually means hours of jumping between blogs, maps and reviews, and you still end up with the same Top 10 list as everyone else. Then once you're actually there, it rains, a place is closed, or you're too tired, and the plan falls apart.",
+      "Tourtoise fixes both problems. It starts by getting to know you: what you love, what you skip, your budget and how fast you like to travel. Then it builds a day-by-day plan made for you, not for the average tourist. Before you leave, it tells you what's worth knowing: the weather, what to pack, local customs and how to get around.",
+      "During the trip, it travels with you. It knows where you are, so it can tell you when it's time to head out, warn you that rain is coming, suggest a café nearby that suits you, or rearrange the rest of your day if things change.",
     ],
     audience:
       "Travelers planning trips to places they don't know well, especially those with constraints a static template can't handle: a preferred pace, specific interests and a hard budget cap.",
   },
   features: [
     {
-      title: "Preference interview",
-      body: "A short conversation instead of a long form. The preference agent turns it into a typed state (pace, interests and constraints) that every later stage uses.",
+      title: "Personalized Travel Profile",
+      body: "Learns each traveler's travel style, dietary needs and ideal vacation during onboarding.",
     },
     {
-      title: "Day-by-day itineraries",
-      body: "Each day is built from structured destination data such as opening times, seasons and locations, not from the model's memory, so the plan holds up on the ground.",
+      title: "Destination Score",
+      body: "Every destination shows a score for how well it fits the traveler's profile helps user make decisions.",
     },
     {
-      title: "Budget guardrail",
-      body: "Every item is priced and the total is checked against the traveler's cap in code before anything is saved. The budget is enforced, not just mentioned in a prompt.",
+      title: "AI trip planning",
+      body: "Recommends spots that match the traveler and builds a day-by-day itinerary around them with an estimated budget.",
     },
     {
-      title: "Grounded destination Q&A",
-      body: "Questions about a destination are answered by filtering the structured data first and then ranking within that set with pgvector, so answers match the real place.",
+      title: "Trip management",
+      body: "Keeps packing lists, documents, weather reports and important heads-ups in one place for each trip.",
     },
     {
-      title: "Planning with live progress",
-      body: "Trip generation runs as a background Celery job and streams staged progress over WebSocket, so the app stays responsive while the plan is built.",
+      title: "On-trip assistant",
+      body: "Guides travelers through each day and answers any question about their trip or destination.",
     },
     {
-      title: "Location-aware in-trip guidance",
-      body: "During the trip, the guide agent tracks the traveler's current location and progress through the day's plan. It sends a morning briefing and an end-of-day summary with a to-do list, and updates its memory after each interaction.",
+      title: "Travel journal",
+      body: "Lets travelers record moments and memories from each day of the trip.",
     },
   ],
   architecture: [
@@ -278,30 +286,49 @@ const tourtoise: Project = {
       ],
     },
   ],
+  // howItWorks: [
+  //   {
+  //     title: "Narrow agents in a pipeline.",
+  //     body: "Preference, planner, budget and guide agents each have one job, and an orchestrator runs them in order. A narrow agent is easier to test, debug and improve than one large prompt, and a failure stays inside one stage instead of breaking the whole trip.",
+  //   },
+  //   {
+  //     title: "One shared trip state.",
+  //     body: "Agents pass a typed trip state (preferences → draft → priced plan) instead of raw prompt text. Every day is planned against the same state, so days stay consistent with each other, nothing is planned twice, and a failed stage can be retried from where it stopped.",
+  //   },
+  //   {
+  //     title: "Retrieval: filter first, then rank.",
+  //     body: "Structured filters (country, interests, season) narrow the candidates before pgvector ranks within that set. Similarity alone finds places that sound right; filtering first keeps impossible ones out. Because the embeddings live in PostgreSQL, filtering and ranking run in one query with no separate vector store to sync.",
+  //   },
+  //   {
+  //     title: "Budget as a guardrail.",
+  //     body: "The budget stage prices every item and checks the total against the traveler's cap before anything is saved. The model never decides whether the plan fits the budget; the code does.",
+  //   },
+  //   {
+  //     title: "Planning runs in the background.",
+  //     body: "Generating a trip takes minutes, so it runs as a Celery job instead of inside an HTTP request. The API stays responsive, staged progress reaches the client over WebSocket, and the traveler can see which stage is running.",
+  //   },
+  //   {
+  //     title: "Guidance during the trip.",
+  //     body: "Once the trip starts, the guide agent follows the traveler's current location and progress through the day's plan. It sends a morning briefing and an end-of-day summary with a to-do list, and updates its memory after each interaction, so help continues after the plan is made.",
+  //   },
+  // ],
+
   howItWorks: [
     {
-      title: "Narrow agents in a pipeline.",
-      body: "Preference, planner, budget and guide agents each have one job, and an orchestrator runs them in order. A narrow agent is easier to test, debug and improve than one large prompt, and a failure stays inside one stage instead of breaking the whole trip.",
+      title: "RAG over curated destination data.",
+      body: "Destinations and spots are stored in PostgreSQL with their attributes and pgvector embeddings. A query first applies structured filters such as country, season and interests, then pgvector ranks what's left by similarity. The planner and the chat assistant both answer from this retrieved data rather than from what the model remembers, so their answers match the real place.",
     },
     {
-      title: "One shared trip state.",
-      body: "Agents pass a typed trip state (preferences → draft → priced plan) instead of raw prompt text. Every day is planned against the same state, so days stay consistent with each other, nothing is planned twice, and a failed stage can be retried from where it stopped.",
+      title: "Agentic execution with persistent memory.",
+      body: "Agents work through tools, not single prompts: they search spots, read the trip, check the weather and update the plan as they go. The traveler's profile, trip state and conversation history are saved between sessions, so the assistant on day three still knows what happened on day one and what the traveler said they liked.",
     },
     {
-      title: "Retrieval: filter first, then rank.",
-      body: "Structured filters (country, interests, season) narrow the candidates before pgvector ranks within that set. Similarity alone finds places that sound right; filtering first keeps impossible ones out. Because the embeddings live in PostgreSQL, filtering and ranking run in one query with no separate vector store to sync.",
+      title: "Live information through ADK Google Search.",
+      body: "Curated data handles things that rarely change, while ADK's Google Search tool covers things that change often, such as events, closures, travel advisories and entry rules. The agent decides which source a question needs, so answers stay current without the destination database having to be refreshed all the time.",
     },
     {
-      title: "Budget as a guardrail.",
-      body: "The budget stage prices every item and checks the total against the traveler's cap before anything is saved. The model never decides whether the plan fits the budget; the code does.",
-    },
-    {
-      title: "Planning runs in the background.",
-      body: "Generating a trip takes minutes, so it runs as a Celery job instead of inside an HTTP request. The API stays responsive, staged progress reaches the client over WebSocket, and the traveler can see which stage is running.",
-    },
-    {
-      title: "Guidance during the trip.",
-      body: "Once the trip starts, the guide agent follows the traveler's current location and progress through the day's plan. It sends a morning briefing and an end-of-day summary with a to-do list, and updates its memory after each interaction, so help continues after the plan is made.",
+      title: "Profile-based destination scoring.",
+      body: "Each destination gets a match score that compares its attributes with the traveler's profile, including travel style, dietary needs and ideal vacation type. The score is calculated in code, not guessed by the model, so it is consistent from one session to the next and can show the reasons behind it.",
     },
   ],
   techStack: [
@@ -372,7 +399,7 @@ const tourtoise: Project = {
     },
   ],
   links: [
-    { label: "Live app", href: "https://tourtoise.tech", kind: "live" },
+    { label: "Live app", href: "https://tourtoise.app", kind: "live" },
     {
       label: "Backend source",
       href: "https://github.com/shahtaz-tqldd/tourtoise-backend",
@@ -380,9 +407,9 @@ const tourtoise: Project = {
     },
   ],
   og: {
-    title: "Tourtoise: multi-agent AI travel planning",
+    title: "Tourtoise: AI Powered Travel Platform",
     description:
-      "Preference, planner, budget and guide agents on a pgvector-grounded destination corpus produce budget-checked, day-by-day itineraries and location-aware guidance during the trip.",
+      "An AI-powered travel platform for planning and managing trips, with personalized on-trip guidance.",
   },
 };
 export default tourtoise;
