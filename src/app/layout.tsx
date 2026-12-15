@@ -65,8 +65,8 @@ export default function RootLayout({
       >
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         <Script
-          src="https://algochatbot-widget.vercel.app/widget.js"
-          data-chatbot="2Us1390AdemfcY16Rvyneiw3yhI70v8GoIq8J04JF7U"
+          src="https://widget.argonchat.app/widget.js"
+          data-chatbot="cf4gIp38KN0vMVYsSjMo_wHNqhyfy-BOZIoghAHOYHM"
           strategy="afterInteractive"
         />
         <ThemeProvider>
